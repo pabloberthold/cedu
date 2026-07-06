@@ -307,6 +307,42 @@
 <body class="text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
 
   <!-- ========================================================================= -->
+  <!-- DISCLAIMER MODAL -->
+  <!-- ========================================================================= -->
+  <div id="disclaimer-modal" class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none">
+    <div class="bg-slate-900 border border-slate-700/60 rounded-2xl shadow-2xl max-w-lg w-full mx-4 p-6 md:p-8">
+      <div class="flex items-start gap-3 mb-4">
+        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-white">Aviso importante</h2>
+          <p class="text-sm text-slate-400 mt-1 leading-relaxed">
+            Toda la información publicada en este sitio web es de carácter
+            <strong class="text-slate-200"> exclusivamente informativo y educativo</strong>.
+            No constituye asesoramiento financiero, recomendación de inversión,
+            ni solicitud de compra o venta de ningún activo.
+          </p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            Los datos, análisis y herramientas presentados deben ser
+            <strong class="text-slate-200"> contrastados con un agente de bolsa matriculado</strong>
+            antes de tomar cualquier decisión de inversión.
+          </p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            <strong class="text-slate-200">No nos hacemos responsables</strong> por pérdidas,
+            daños o perjuicios derivados del uso de la información aquí contenida.
+            Invertir en mercados financieros implica riesgos y cada inversor
+            es responsable de sus propias decisiones.
+          </p>
+        </div>
+      </div>
+      <button id="disclaimer-accept" class="mt-5 w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition-colors duration-200">
+        Entendido, quiero continuar
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
   <!-- PANTALLA DE AUTENTICACIÓN (LOGIN OVERLAY) -->
   <!-- ========================================================================= -->
   <div id="login-overlay" class="fixed inset-0 bg-[#030712] z-50 flex items-center justify-center p-4">
@@ -1228,6 +1264,18 @@
     // INIT
     // =========================================================================
     document.addEventListener('DOMContentLoaded', async () => {
+      // Disclaimer: mostrar 1 vez por día
+      const modal = document.getElementById('disclaimer-modal');
+      const lastDate = localStorage.getItem('disclaimer_last_date');
+      const today = new Date().toISOString().slice(0, 10);
+      if (lastDate !== today) {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        document.getElementById('disclaimer-accept').addEventListener('click', () => {
+          localStorage.setItem('disclaimer_last_date', today);
+          modal.classList.add('opacity-0', 'pointer-events-none');
+        });
+      }
+
       loadFavoritesFromStorage();
       loadCustomRatiosFromStorage();
       if (typeof lucide !== 'undefined') lucide.createIcons();
