@@ -206,6 +206,102 @@
       font-size: 14px;
       font-weight: bold;
     }
+
+    /* Help tips (?) */
+    .help-tip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: #818cf8;
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .help-tip:hover {
+      background: rgba(99, 102, 241, 0.3);
+      border-color: rgba(99, 102, 241, 0.5);
+    }
+
+    /* Tooltip popover */
+    .tooltip-popover {
+      position: absolute;
+      z-index: 100;
+      max-width: 300px;
+      padding: 10px 12px;
+      background: #0f172a;
+      border: 1px solid #6366f1;
+      border-radius: 10px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      box-shadow: 0 15px 25px -5px rgba(0,0,0,0.6);
+      pointer-events: auto;
+      display: none;
+    }
+    .tooltip-popover.show {
+      display: block;
+    }
+    .tooltip-popover strong {
+      color: #f1f5f9;
+    }
+
+    /* Glossary terms */
+    .glossary-term {
+      color: #818cf8;
+      border-bottom: 1px dashed rgba(99, 102, 241, 0.4);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .glossary-term:hover {
+      border-bottom-color: #818cf8;
+      color: #a5b4fc;
+    }
+
+    /* Summary phrase bar */
+    #summary-phrase {
+      transition: all 0.3s ease;
+    }
+    #summary-phrase .dot-animated {
+      animation: pulse-dot 2s infinite ease-in-out;
+    }
+
+    /* Explain mode */
+    .explain-mode .explain-note {
+      display: block !important;
+    }
+    .explain-note {
+      display: none;
+      font-size: 10px;
+      color: #64748b;
+      line-height: 1.4;
+      margin-top: 4px;
+      padding: 6px 8px;
+      background: rgba(99, 102, 241, 0.06);
+      border-radius: 6px;
+      border-left: 2px solid rgba(99, 102, 241, 0.3);
+    }
+    .explain-btn.active {
+      background: rgba(99, 102, 241, 0.3) !important;
+      border-color: rgba(99, 102, 241, 0.6) !important;
+      color: #a5b4fc !important;
+    }
+    .watchlist-desc {
+      font-size: 9px;
+      color: #64748b;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body class="text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
@@ -334,6 +430,12 @@
             </div>
           </div>
 
+          <!-- Botón Explicame -->
+          <button id="explain-toggle-btn" onclick="toggleExplainMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/60 hover:bg-slate-700 border border-slate-700 text-slate-400 hover:text-slate-200 text-xs font-semibold shadow-inner cursor-pointer transition-all explain-btn">
+            <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+            <span class="hidden lg:inline">Explicame</span>
+          </button>
+
           <!-- Botón de Educación -->
           <a href="educacion.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/40 border border-indigo-500/40 text-indigo-300 hover:text-indigo-200 text-xs font-bold shadow-inner cursor-pointer transition-all">
             <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
@@ -367,6 +469,7 @@
         <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
           <i data-lucide="search" class="w-3.5 h-3.5"></i> Buscar Activo
         </h3>
+        <div class="explain-note" style="margin-top:0;">Buscá por ticker (ej: AAPL) o nombre de empresa. Activá "Ver solo Favoritos" para filtrar tus activos con estrella.</div>
         <div class="relative">
           <input type="text" id="sidebar-search" placeholder="Buscar por Ticker o Nombre..."
             class="w-full bg-[#070a13] border border-slate-800 text-sm px-4 py-2.5 pl-10 rounded-xl text-slate-100 placeholder-slate-500 custom-focus transition-all" />
@@ -389,6 +492,7 @@
           <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
             <i data-lucide="layout-list" class="w-4 h-4 text-indigo-400"></i> Listado de CEDEARs
             <span id="cedears-count" class="text-[10px] bg-indigo-500/20 text-indigo-300 px-1.5 py-0.5 rounded font-mono">0</span>
+            <div class="explain-note" style="display:none;">CEDEARs son certificados que representan acciones de empresas extranjeras (Apple, Tesla, etc.). Cada uno tiene un ratio que indica cuántos equivalen a 1 acción real.</div>
           </h3>
           <i data-lucide="chevron-down" id="accordion-cedears-arrow" class="accordion-arrow w-4 h-4 text-slate-500"></i>
         </div>
@@ -407,6 +511,7 @@
           <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
             <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i> Listado de ON
             <span id="ons-count" class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-mono">0</span>
+            <div class="explain-note" style="display:none;">ON = Obligación Negociable. Son deuda de empresas argentinas (YPF, Pampa, Cresud, etc.). Pagan intereses en dólares periódicamente (cupones).</div>
           </h3>
           <i data-lucide="chevron-down" id="accordion-ons-arrow" class="accordion-arrow w-4 h-4 text-slate-500"></i>
         </div>
@@ -423,6 +528,12 @@
     <!-- MAIN PANEL -->
     <section class="lg:col-span-9 flex flex-col gap-6 min-w-0">
       
+      <!-- PANEL "EN UNA FRASE" -->
+      <div id="summary-phrase" class="glass-panel p-3 px-5 rounded-xl shadow-lg border border-slate-800/80 flex items-center gap-3 text-xs text-slate-400">
+        <i data-lucide="message-square" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+        <span id="summary-phrase-text" class="leading-relaxed">Cargando datos del mercado...</span>
+      </div>
+
       <!-- WATCHLIST (PANEL DE FAVORITOS EN LA PARTE SUPERIOR) -->
       <div class="glass-panel p-3 rounded-xl shadow-lg border border-slate-800/80">
         <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
@@ -433,6 +544,7 @@
             <p class="text-[10px] text-slate-500 mt-0.5">Monitoreo rápido de tus activos destacados.</p>
           </div>
         </div>
+        <div class="explain-note" style="margin: 0 0 8px 0;">Tus activos favoritos aparecen acá. Hacé clic en cualquier tarjeta para ver su detalle completo abajo. Usá la X para sacarlo de favoritos.</div>
         <div id="watchlist-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2"></div>
       </div>
 
@@ -459,7 +571,7 @@
             <i data-lucide="star" class="w-5 h-5"></i>
           </button>
           <div class="flex items-center bg-slate-900/60 rounded-xl border border-slate-800 px-3 py-1.5">
-            <span class="text-xs text-slate-500 font-semibold mr-2">Ratio:</span>
+            <span class="text-xs text-slate-500 font-semibold mr-2">Ratio <span class="help-tip" data-tip="ratio">?</span>:</span>
             <input type="number" id="details-ratio-input" value="1"
               class="w-14 bg-transparent text-xs font-bold text-slate-200 text-center border-b border-transparent focus:border-indigo-500 focus:outline-none" />
             <span class="text-xs text-slate-400 font-bold mr-1.5">:1</span>
@@ -474,35 +586,39 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="glass-panel p-5 rounded-2xl shadow-lg flex flex-col justify-between min-h-[110px]">
           <div class="flex items-center justify-between mb-1">
-            <span class="text-xs font-semibold text-slate-400">Subyacente / Mercado</span>
+            <span class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">Subyacente / Mercado <span class="help-tip" data-tip="subyacente">?</span></span>
             <span class="text-[10px] font-bold text-indigo-400 uppercase font-mono">USD</span>
           </div>
           <div id="board-usd-price" class="text-xl font-black text-slate-100 font-mono-financial">u$s - -</div>
           <div id="board-usd-change" class="text-xs font-medium text-slate-500 mt-1">- -</div>
+          <div class="explain-note">Precio de la acción en la bolsa de EE.UU. (en dólares). Es el valor real del activo antes de aplicar ratio y tipo de cambio.</div>
         </div>
         <div class="glass-panel p-5 rounded-2xl shadow-lg flex flex-col justify-between min-h-[110px]">
           <div class="flex items-center justify-between mb-1">
-            <span class="text-xs font-semibold text-slate-400">Cotización Local</span>
+            <span class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">Cotización Local <span class="help-tip" data-tip="cotizacion-local">?</span></span>
             <span class="text-[10px] font-bold text-emerald-400 uppercase font-mono">BYMA (ARS)</span>
           </div>
           <div id="board-ars-price" class="text-xl font-black text-slate-100 font-mono-financial">$ - -</div>
           <div id="board-ars-change" class="text-xs font-medium text-slate-500 mt-1">- -</div>
+          <div class="explain-note">Precio del CEDEAR en pesos argentinos en BYMA. Es lo que realmente pagás cuando comprás en tu broker.</div>
         </div>
         <div class="glass-panel p-5 rounded-2xl shadow-lg flex flex-col justify-between min-h-[110px] border-l-2 border-l-indigo-500/85">
           <div class="flex items-center justify-between mb-1">
-            <span class="text-xs font-semibold text-slate-400">Dólar CCL Implícito</span>
+            <span class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">Dólar CCL Implícito <span class="help-tip" data-tip="ccl-implicito">?</span></span>
             <i data-lucide="calculator" class="w-4 h-4 text-indigo-400"></i>
           </div>
           <div id="board-ccl-imp" class="text-xl font-black text-slate-100 font-mono-financial">$ - -</div>
-          <div id="board-ccl-gap" class="text-xs font-semibold text-indigo-400 mt-1">Brecha: - -%</div>
+          <div id="board-ccl-gap" class="text-xs font-semibold text-indigo-400 mt-1 flex items-center gap-1">Brecha: - -% <span class="help-tip" data-tip="brecha">?</span></div>
+          <div class="explain-note">Dólar que surge de dividir el precio en pesos del CEDEAR por el precio en dólares de la acción. Si está más caro que el CCL de referencia, hay "brecha".</div>
         </div>
         <div class="glass-panel p-5 rounded-2xl shadow-lg flex flex-col justify-between min-h-[110px]">
           <div class="flex items-center justify-between mb-1">
-            <span class="text-xs font-semibold text-slate-400">Dólar CCL Referencia</span>
+            <span class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">Dólar CCL Referencia <span class="help-tip" data-tip="ccl-referencia">?</span></span>
             <i data-lucide="globe" class="w-4 h-4 text-slate-500"></i>
           </div>
           <div id="board-ccl-ref" class="text-xl font-black text-slate-100 font-mono-financial">$ - -</div>
           <div id="board-ccl-ref-updated" class="text-[10px] font-medium text-slate-500 mt-1">DolarAPI</div>
+          <div class="explain-note">Tipo de cambio CCL del mercado. Es el dólar financiero que se usa como referencia para comparar si un CEDEAR está caro o barato.</div>
         </div>
       </div>
 
@@ -516,7 +632,9 @@
               <button class="chart-mode-btn px-3 py-1.5 rounded-lg border border-slate-800/60 bg-slate-900/40 text-slate-500 hover:text-slate-300 cursor-pointer" data-mode="ARS">ARS</button>
               <button class="chart-mode-btn px-3 py-1.5 rounded-lg border border-slate-800/60 bg-slate-900/40 text-slate-500 hover:text-slate-300 cursor-pointer" data-mode="CCL">CCL Imp.</button>
             </div>
+            <span class="help-tip" data-tip="chart-modes">?</span>
           </div>
+          <div class="explain-note" style="margin:-8px 0 0 0;">Elegí cómo ver el precio: USD (dólares en EE.UU.), ARS (pesos en BYMA) o CCL Imp. (dólar implícito del CEDEAR). Usá los botones de período para cambiar el zoom.</div>
           <div class="flex items-center gap-1 flex-wrap">
             <button class="tf-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800/50 text-slate-400 hover:bg-slate-800 cursor-pointer" data-range="1mo">1M</button>
             <button class="tf-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800/50 text-slate-400 hover:bg-slate-800 cursor-pointer" data-range="3mo">3M</button>
@@ -554,10 +672,11 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
           <div>
             <h3 class="text-sm font-extrabold text-slate-200 uppercase tracking-wider flex items-center gap-2">
-              <i data-lucide="calculator" class="w-4 h-4 text-indigo-400"></i> Calculadora Avanzada de Cotización & Dólar MEP
+              <i data-lucide="calculator" class="w-4 h-4 text-indigo-400"></i> Calculadora Avanzada <span class="help-tip" data-tip="calculadora">?</span>
             </h3>
             <p class="text-xs text-slate-500 mt-1">Calcula inversiones en pesos o dólares, equivalencias de nominales y conversión directa al dólar MEP.</p>
           </div>
+          <div class="explain-note" style="margin-top:0;">Tres herramientas en una: 1) cuántos títulos comprás con X plata, 2) cuánto valen tus títulos actuales, 3) convertí pesos a dólar MEP y viceversa.</div>
           
           <!-- Dropdown para elegir activo de los JSON -->
           <div class="flex items-center gap-2 bg-slate-900/90 rounded-xl px-3 py-2 border border-slate-800 text-xs font-bold shadow-inner w-full sm:w-auto shrink-0">
@@ -695,7 +814,75 @@
 
   </div> <!-- Cierre de #main-app-container -->
 
+  <!-- GLOSARIO Y AYUDA -->
+  <div id="tooltip-popover" class="tooltip-popover"></div>
+
   <script>
+    // =========================================================================
+    // GLOSARIO / AYUDA
+    // =========================================================================
+    const GLOSSARY = {
+      'subyacente': '<strong>Subyacente / Mercado</strong><br>El precio en dólares de la acción real en la bolsa de EE.UU. (NYSE/Nasdaq). Por ejemplo, el subyacente de AAPL es Apple cotizando en Nasdaq.',
+      'cotizacion-local': '<strong>Cotización Local</strong><br>El precio del CEDEAR en pesos argentinos en BYMA. Es lo que ves en tu broker y lo que realmente pagás al comprar.',
+      'ccl-implicito': '<strong>Dólar CCL Implícito</strong><br>Surge de dividir el precio en pesos del CEDEAR por el precio en dólares de la acción. Si este número es mayor al CCL real, el CEDEAR está "caro".',
+      'ccl-referencia': '<strong>Dólar CCL Referencia</strong><br>Es el tipo de cambio CCL (Contado con Liquidación) del mercado. Sirve como referencia para saber si un CEDEAR tiene precio razonable.',
+      'ratio': '<strong>Ratio de Conversión</strong><br>Cuántos CEDEARs equivalen a 1 acción real en EE.UU. Ej: si AAPL tiene ratio 20:1, necesitás 20 CEDEARs para representar 1 acción de Apple.',
+      'brecha': '<strong>Brecha (Gap)</strong><br>Diferencia porcentual entre el CCL implícito del CEDEAR y el CCL de referencia. Una brecha positiva significa que el CEDEAR está más caro que comprar dólar CCL.',
+      'ccl': '<strong>CCL (Contado con Liquidación)</strong><br>Un tipo de cambio que permite comprar dólares con pesos y enviarlos a una cuenta en el exterior. Es el dólar que importa para los CEDEARs.',
+      'mep': '<strong>MEP (Mercado Electrónico de Pagos)</strong><br>Dólar "bolsa". Se compra vendiendo un bono en pesos y comprándolo en dólares el mismo día. Más barato que el CCL y sin límite mensual.',
+      'spread': '<strong>Spread</strong><br>Diferencia entre el precio de compra (bid) y el de venta (ask). Un spread chico significa que el activo tiene buena liquidez.',
+      'cedear': '<strong>CEDEAR</strong><br>Certificado de Depósito Argentino. Representa una acción extranjera (como Apple o Tesla) que se compra en pesos en BYMA.',
+      'on': '<strong>ON (Obligación Negociable)</strong><br>Deuda emitida por una empresa. Al comprarla, le prestás plata a la compañía y cobrás intereses periódicos (cupones).',
+      'cupon': '<strong>Cupón</strong><br>Pago de interés periódico que hace una ON o bono. Puede ser trimestral, semestral o anual.',
+      'ticker': '<strong>Ticker</strong><br>Código de identificación de un activo. Ej: AAPL = Apple, KO = Coca-Cola, TXAR = YPF ON.',
+      'byma': '<strong>BYMA</strong><br>Bolsas y Mercados Argentinos. Es el mercado donde se ejecutan las órdenes de compra y venta de CEDEARs, ONs, bonos y acciones.',
+      'bid': '<strong>Bid</strong><br>Precio máximo que alguien está dispuesto a pagar por un activo. Si querés vender YA, recibirás aproximadamente el bid.',
+      'ask': '<strong>Ask</strong><br>Precio mínimo al que alguien está dispuesto a vender. Si querés comprar YA, pagarás aproximadamente el ask.',
+      'arbitraje': '<strong>Arbitraje</strong><br> Cuando el CCL implícito de un CEDEAR se aleja del CCL de referencia. Una brecha grande puede indicar oportunidad (o riesgo).',
+      'chart-modes': '<strong>Modos del gráfico</strong><br><strong>USD:</strong> precio de la acción en dólares en EE.UU.<br><strong>ARS:</strong> precio del CEDEAR en pesos en BYMA.<br><strong>CCL Imp.:</strong> dólar que surge de dividir el precio ARS por el USD.',
+      'calculadora': '<strong>Calculadora de inversión</strong><br>Te ayuda a calcular cuántos títulos podés comprar con cierto monto, o cuánto valen tus tenencias. También incluye un conversor de dólar MEP.'
+    };
+
+    // Mapa de descripciones cortas para la watchlist
+    const WATCHLIST_DESC = {
+      'IBIT': 'ETF de Bitcoin de BlackRock. Sigue el precio de BTC.',
+      'AAPL': 'Apple: iPhones, Macs, servicios.',
+      'MSFT': 'Microsoft: Windows, Office, Azure, IA.',
+      'KO': 'Coca-Cola: bebidas, defensivo.',
+      'MELI': 'MercadoLibre: e-commerce y fintech líder en LATAM.',
+      'SPY': 'ETF que sigue al S&P 500 (500 empresas de EE.UU.).',
+      'QQQ': 'ETF del Nasdaq 100 (tecnológicas).',
+      'NVDA': 'NVIDIA: GPU e Inteligencia Artificial.',
+      'TSLA': 'Tesla: autos eléctricos y energía.',
+      'GOOGL': 'Alphabet: Google, YouTube, IA.',
+      'META': 'Meta: Facebook, Instagram, WhatsApp.',
+      'AMZN': 'Amazon: e-commerce, AWS cloud.',
+      'NFLX': 'Netflix: streaming de entretenimiento.',
+      'JPM': 'JPMorgan: el banco más grande de EE.UU.',
+      'DIS': 'Disney: entretenimiento, parques, streaming.',
+      'WMT': 'Walmart: minorista más grande del mundo.',
+      'AMD': 'AMD: microprocesadores y GPUs.',
+      'GLOB': 'Globant: software y transformación digital.',
+      'BABA': 'Alibaba: e-commerce chino, cloud.',
+      'PBR': 'Petrobras: petrolera brasileña.',
+      'VIST': 'Vista Energy: petróleo y gas en Vaca Muerta.',
+      'BRK-B': 'Berkshire Hathaway: holding de Warren Buffett.',
+      'IWM': 'ETF del Russell 2000 (pequeñas empresas).',
+      'DIA': 'ETF del Dow Jones (30 grandes empresas).',
+      'ETHA': 'ETF de Ethereum de BlackRock.',
+      'YMCHO': 'YPF: petrolera argentina.',
+      'YCA6O': 'YPF: petrolera argentina.',
+      'YMCJQ': 'YPF: petrolera argentina (largo plazo).',
+      'TLC5O': 'Telecom: telefonía e internet Argentina.',
+      'TLC1O': 'Telecom: telefonía e internet Argentina.',
+      'CS34O': 'Cresud: agropecuaria e inmobiliaria.',
+      'PGC2O': 'Pampa Energía: generación y gas.',
+      'MTCGO': 'Mastellone: La Serenísima, lácteos.',
+      'GNCXO': 'Genneia: energías renovables.',
+      'IRC1O': 'IRSA: inversiones inmobiliarias.',
+      'MRCJO': 'MSU Energy: generación térmica.'
+    };
+
     // =========================================================================
     // ESTADO GLOBAL
     // =========================================================================
@@ -730,6 +917,101 @@
       connectionStatus: 'connecting',
       options: { requireAuth: true, articles: [] }
     };
+
+    // =========================================================================
+    // SISTEMA DE AYUDA / GLOSARIO / EXPLICAME
+    // =========================================================================
+    let explainModeActive = false;
+
+    function initHelpSystem() {
+      const tip = document.getElementById('tooltip-popover');
+
+      // Click en help-tips
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.help-tip');
+        if (btn) {
+          e.stopPropagation();
+          const key = btn.dataset.tip;
+          const content = GLOSSARY[key] || 'Sin descripción disponible.';
+          tip.innerHTML = content;
+          tip.className = 'tooltip-popover show';
+          const rect = btn.getBoundingClientRect();
+          const top = rect.bottom + window.scrollY + 4;
+          let left = rect.left + window.scrollX - 140;
+          if (left < 10) left = 10;
+          if (left + 300 > window.innerWidth) left = window.innerWidth - 310;
+          tip.style.top = top + 'px';
+          tip.style.left = left + 'px';
+          return;
+        }
+        tip.className = 'tooltip-popover';
+      });
+
+      // Click fuera cierra tooltips
+      document.addEventListener('click', () => {
+        tip.className = 'tooltip-popover';
+      }, { capture: true });
+
+      // Click en términos del glosario inline
+      document.addEventListener('click', (e) => {
+        const term = e.target.closest('.glossary-term');
+        if (!term) return;
+        e.stopPropagation();
+        const key = term.dataset.glossary;
+        const content = GLOSSARY[key] || 'Sin descripción.';
+        tip.innerHTML = content;
+        tip.className = 'tooltip-popover show';
+        const rect = term.getBoundingClientRect();
+        const top = rect.bottom + window.scrollY + 4;
+        let left = rect.left + window.scrollX - 140;
+        if (left < 10) left = 10;
+        if (left + 300 > window.innerWidth) left = window.innerWidth - 310;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      });
+    }
+
+    function toggleExplainMode() {
+      explainModeActive = !explainModeActive;
+      const btn = document.getElementById('explain-toggle-btn');
+      const body = document.body;
+      if (explainModeActive) {
+        body.classList.add('explain-mode');
+        btn.classList.add('active');
+        btn.innerHTML = `<i data-lucide="help-circle" class="w-3.5 h-3.5"></i> <span class="hidden lg:inline">Explicando</span>`;
+      } else {
+        body.classList.remove('explain-mode');
+        btn.classList.remove('active');
+        btn.innerHTML = `<i data-lucide="help-circle" class="w-3.5 h-3.5"></i> <span class="hidden lg:inline">Explicame</span>`;
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function updateSummaryPhrase() {
+      const el = document.getElementById('summary-phrase-text');
+      if (!el) return;
+      const ccl = state.dolarRates.ccl;
+      const mep = state.dolarRates.mep;
+      const blue = state.dolarRates.blue;
+      if (!ccl || !mep) {
+        el.innerText = 'Cargando datos del mercado...';
+        return;
+      }
+      const active = state.cedears.find(c => c.ticker === state.selectedTicker);
+      const onActive = state.obligaciones.find(o => o.ticker === state.selectedTicker);
+      const assetName = active?.nombre || onActive?.nombre || '—';
+      const parts = [
+        `💡 Dólar CCL está a <strong class="text-indigo-400">$${fmtNum(ccl)}</strong>`,
+        `MEP a <strong class="text-emerald-400">$${fmtNum(mep)}</strong>`,
+        `Blue a <strong class="text-amber-400">$${fmtNum(blue || 0)}</strong>`
+      ];
+      const live = active ? state.liveCedears[state.selectedTicker] : state.liveONs[state.selectedTicker];
+      if (live?.c) {
+        const dir = live.pct_change >= 0 ? 'subió' : 'bajó';
+        parts.push(`${assetName} está <strong class="${live.pct_change >= 0 ? 'text-emerald-400' : 'text-rose-400'}">$${fmtNum(live.c)}</strong> (${dir} ${Math.abs(live.pct_change).toFixed(2)}% hoy)`);
+      }
+      el.innerHTML = parts.join(' · ');
+    }
 
     // =========================================================================
     // SISTEMA DE TEMAS DINÁMICO
@@ -930,6 +1212,8 @@
       loadCustomRatiosFromStorage();
       if (typeof lucide !== 'undefined') lucide.createIcons();
 
+      initHelpSystem();
+
       // 0. Cargar SIEMPRE options.json primero (define si pedir auth o no)
       await loadOptionsJSON();
 
@@ -978,6 +1262,7 @@
       // 5. Pintar barra superior + watchlist
       updateTickerTape();
       renderWatchlistGrid();
+      updateSummaryPhrase();
     });
 
     // =========================================================================
@@ -1263,6 +1548,7 @@
         console.warn('⚠️ DolarAPI falló, usando defaults', e);
       }
       updateDolarUI();
+      updateSummaryPhrase();
     }
 
     function updateDolarUI() {
@@ -1782,6 +2068,7 @@
         selectCalcAssetByTicker(asset.ticker);
       }
       
+      updateSummaryPhrase();
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
@@ -2124,6 +2411,7 @@
           loadActiveTickerData(asset.ticker);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+        const desc = WATCHLIST_DESC[asset.ticker] || (asset.descripcion ? asset.descripcion.substring(0, 60) + '...' : '');
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -2134,6 +2422,7 @@
                   <span class="text-[8px] font-semibold ${isON ? 'text-emerald-400 bg-emerald-950/40 border-emerald-500/20' : 'text-indigo-400 bg-indigo-950/40 border-indigo-500/20'} px-1.5 py-0.5 rounded-full border leading-none shrink-0">${isON ? 'ON' : asset.sector}</span>
                 </div>
                 <div class="text-[10px] text-slate-400 mt-0.5 truncate max-w-[120px] leading-tight">${asset.nombre}</div>
+                ${desc ? `<div class="watchlist-desc mt-0.5">${desc}</div>` : ''}
               </div>
             </div>
             <button class="remove-fav-btn text-slate-600 hover:text-rose-400 p-0.5 rounded hover:bg-slate-800/60 shrink-0" data-ticker="${asset.ticker}">
