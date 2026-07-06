@@ -120,6 +120,116 @@
       "date": "2026-06-01",
       "tags": ["riesgo", "dólar", "mercado", "cambiario", "intermedio"],
       "readTime": "5 min"
+    },
+    {
+      "id": "inflacion-pesos",
+      "title": "¿Qué es la inflación y por qué no conviene tener todo en pesos?",
+      "summary": "Entendé cómo la inflación licúa tus ahorros y por qué tener los pesos quietos es más riesgoso de lo que parece.",
+      "cover": "https://images.unsplash.com/photo-1616077168070-5cb5f5f0b3c5?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-06-10",
+      "tags": ["inflación", "pesos", "basico", "ahorro"],
+      "readTime": "5 min"
+    },
+    {
+      "id": "plazo-fijo-vs-invertir",
+      "title": "Plazo fijo vs CEDEARs y ONs: ¿qué conviene más?",
+      "summary": "Comparativa honesta entre el plazo fijo tradicional y los instrumentos del mercado de capitales, con números concretos para la Argentina de hoy.",
+      "cover": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-06-15",
+      "tags": ["plazo fijo", "comparativa", "basico", "renta fija"],
+      "readTime": "6 min"
+    },
+    {
+      "id": "cuanto-dinero-necesito",
+      "title": "¿Cuánta plata necesito para empezar a invertir?",
+      "summary": "La respuesta corta: menos de lo que pensás. Guía con montos reales para CEDEARs, ONs y FCI en Argentina.",
+      "cover": "https://images.unsplash.com/photo-1559526323-cb2f2fe2591b?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-06-20",
+      "tags": ["principiantes", "montos", "basico", "arrancar"],
+      "readTime": "4 min"
+    },
+    {
+      "id": "que-es-byma",
+      "title": "¿Qué es BYMA y cómo funciona el mercado argentino?",
+      "summary": "Conocé la infraestructura detrás de cada operación: BYMA, Caja de Valores, CNV y cómo se ejecuta tu orden de compra o venta.",
+      "cover": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-06-25",
+      "tags": ["byma", "mercado", "infraestructura", "basico"],
+      "readTime": "5 min"
+    },
+    {
+      "id": "guia-tipos-de-cambio",
+      "title": "Guía definitiva de los tipos de cambio en Argentina",
+      "summary": "Blue, MEP, CCL, tarjeta, ahorro: entendé cada tipo de cambio, cuándo se usa cada uno y cuál importa para tus inversiones.",
+      "cover": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-07-01",
+      "tags": ["dólar", "ccl", "mep", "blue", "tipos de cambio", "basico"],
+      "readTime": "6 min"
+    },
+    {
+      "id": "perfil-inversor",
+      "title": "Perfil del inversor: ¿sos conservador, moderado o agresivo?",
+      "summary": "Autoevaluación para descubrir tu tolerancia al riesgo y qué instrumentos se adaptan mejor a tu estilo.",
+      "cover": "https://images.unsplash.com/photo-1553729459-afe8f2e9b10b?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-07-05",
+      "tags": ["perfil", "riesgo", "basico", "autoevaluación"],
+      "readTime": "5 min"
+    },
+    {
+      "id": "cuando-el-mercado-se-desploma",
+      "title": "¿Qué hacer cuando el mercado se desploma?",
+      "summary": "Guía de supervivencia emocional y práctica para momentos de pánico: caídas históricas, qué hacer y qué no hacer.",
+      "cover": "https://images.unsplash.com/photo-1614028674026-65b6c2e6cf7b?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-07-10",
+      "tags": ["pánico", "caídas", "volatilidad", "intermedio", "psicología"],
+      "readTime": "5 min"
+    },
+    {
+      "id": "leer-cotizacion-bid-ask",
+      "title": "Cómo leer una cotización: bid, ask, spread y volumen",
+      "summary": "Aprendé a interpretar los números que ves en la pantalla de tu broker: qué es el bid, el ask, el spread y cómo usarlos a tu favor.",
+      "cover": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-07-15",
+      "tags": ["cotización", "bid", "ask", "spread", "basico"],
+      "readTime": "4 min"
+    },
+    {
+      "id": "costo-de-no-invertir",
+      "title": "El costo de no invertir: lo que perdés por dejar la plata quieta",
+      "summary": "Con números y simulaciones, mostramos cuánto poder de compra perdés cada año si no ponés tus pesos a trabajar.",
+      "cover": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-07-20",
+      "tags": ["costo", "inflación", "basico", "ahorro"],
+      "readTime": "4 min"
+    },
+    {
+      "id": "glosario-financiero",
+      "title": "Glosario financiero argentino: términos explicados simple",
+      "summary": "Más de 30 términos del mercado de capitales argentino explicados en una frase cada uno. Volvé siempre que tengas una duda.",
+      "cover": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-07-25",
+      "tags": ["glosario", "términos", "basico", "referencia"],
+      "readTime": "8 min"
+    },
+    {
+      "id": "principales-brokers-argentina",
+      "title": "Principales brokers en Argentina: IOL, Inviu, Balanz y PPI",
+      "summary": "Comparativa detallada de los 4 brokers más usados: comisiones, plataforma, variedad de productos y recomendaciones según tu perfil.",
+      "cover": "https://images.unsplash.com/photo-1556740749-887f6717d7e4?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-07-30",
+      "tags": ["brokers", "iol", "inviu", "balanz", "ppi", "principiantes"],
+      "readTime": "6 min"
     }
   ]
 }

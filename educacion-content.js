@@ -578,5 +578,460 @@ const ARTICLE_CONTENT = {
         <p class="mb-0">El riesgo cambiario es externo (país), el riesgo de mercado es interno (activo). En los CEDEARs vivís con ambos. En las ONs predomina el riesgo crediticio.</p>
       </div>
     `
+  },
+  'inflacion-pesos': {
+    intro: `
+      <p>En Argentina, la <strong>inflación</strong> es un tema cotidiano. Pero para quien empieza a invertir, entenderla es urgente: es el principal enemigo del que ahorra en pesos bajo el colchón.</p>
+
+      <div class="callout">
+        <div class="callout-title"><i data-lucide="trending-up" class="w-4 h-4"></i> En una frase</div>
+        <p class="mb-0">La inflación es el aumento generalizado de precios. Si tus pesos no crecen al mismo ritmo, perdés poder adquisitivo sin darte cuenta.</p>
+      </div>
+
+      <h2><i data-lucide="dollar-sign" class="w-5 h-5 text-amber-400"></i> ¿Por qué tener todo en pesos es riesgoso?</h2>
+      <p>Supongamos que tenés \$10.000 bajo el colchón durante un año con 40% de inflación:</p>
+      <ul>
+        <li><strong>Todavía tenés</strong> \$10.000 nominales.</li>
+        <li><strong>Pero compran</strong> lo mismo que \$6.000 compraban el año anterior.</li>
+        <li><strong>Perdiste</strong> \$4.000 de poder de compra sin que nadie te los haya robado.</li>
+      </ul>
+
+      <h2><i data-lucide="shield" class="w-5 h-5 text-emerald-400"></i> Cómo protege la inversión</h2>
+      <p>Los instrumentos financieros están diseñados para <strong>superar a la inflación</strong>:</p>
+      <ul>
+        <li><strong>CEDEARs:</strong> atados al dólar CCL + valor de la acción. Históricamente le ganan a la inflación.</li>
+        <li><strong>ONs:</strong> pagan intereses en dólares o ajustados por CER.</li>
+        <li><strong>FCI ajustables:</strong> hay fondos que siguen la inflación (CER).</li>
+      </ul>
+      <p>Ninguno es perfecto, pero todos le ganan a tener los pesos quietos.</p>
+
+      <h2><i data-lucide="calculator" class="w-5 h-5 text-indigo-400"></i> La regla del 72</h2>
+      <p>Dividí 72 por la tasa de inflación anual y obtenés en cuántos años se licúa tu dinero. Ejemplo: 72 / 40% = 1,8 años. En menos de 2 años, tu poder de compra se reduce a la mitad.</p>
+
+      <blockquote>
+        La inflación no perdona al que espera. Invertir no es solo para ganar más: es para no perder el valor de lo que ya tenés.
+      </blockquote>
+
+      <div class="callout" style="border-left-color:#10b981;background:rgba(16,185,129,0.08);">
+        <div class="callout-title" style="color:#10b981;"><i data-lucide="check-circle" class="w-4 h-4"></i> Resumen</div>
+        <p class="mb-0">No importa si arrancás con poco: tener los pesos parados es la decisión más riesgosa de todas porque la inflación te los licúa.</p>
+      </div>
+    `
+  },
+  'plazo-fijo-vs-invertir': {
+    intro: `
+      <p>El <strong>plazo fijo</strong> es el producto financiero más conocido de Argentina. Pero no siempre es la mejor opción. Esta guía compara punto por punto.</p>
+
+      <h2><i data-lucide="building" class="w-5 h-5 text-indigo-400"></i> Plazo fijo tradicional</h2>
+      <ul>
+        <li><strong>Rendimiento:</strong> tasa fija nominal anual (hoy ~30-40%).</li>
+        <li><strong>Plazo:</strong> mínimo 30 días.</li>
+        <li><strong>Riesgo:</strong> muy bajo (está garantizado por el banco central hasta cierto monto).</li>
+        <li><strong>Gana a la inflación?</strong> Casi nunca. La tasa suele estar por debajo de la inflación real.</li>
+      </ul>
+
+      <h2><i data-lucide="trending-up" class="w-5 h-5 text-amber-400"></i> CEDEARs</h2>
+      <ul>
+        <li><strong>Rendimiento:</strong> variable, históricamente le gana al plazo fijo en períodos de 12+ meses.</li>
+        <li><strong>Plazo:</strong> sin mínimo. Comprás hoy, vendés cuando quieras.</li>
+        <li><strong>Riesgo:</strong> moderado a alto (depende del activo).</li>
+        <li><strong>Gana a la inflación?</strong> Sí, en la mayoría de los períodos desde 2020.</li>
+      </ul>
+
+      <h2><i data-lucide="landmark" class="w-5 h-5 text-emerald-400"></i> ONs (Obligaciones Negociables)</h2>
+      <ul>
+        <li><strong>Rendimiento:</strong> cupones en dólares. Tasa fija conocida desde el inicio.</li>
+        <li><strong>Plazo:</strong> mediano-largo (1 a 5 años típicamente).</li>
+        <li><strong>Riesgo:</strong> bajo a moderado (depende del emisor).</li>
+        <li><strong>Gana a la inflación?</strong> Si el cupón en dólares supera la devaluación, sí.</li>
+      </ul>
+
+      <h2><i data-lucide="scale" class="w-5 h-5 text-indigo-400"></i> Tabla comparativa</h2>
+      <p>En un escenario de inflación alta (40-50% anual):</p>
+      <ul>
+        <li><strong>Plazo fijo:</strong> rinde 30-40% → <strong>pierde</strong> contra inflación.</li>
+        <li><strong>CEDEAR (AAPL):</strong> rindió ~60% en 2023 → <strong>gana</strong>.</li>
+        <li><strong>ON dólar:</strong> cupón 6-8% USD + devaluación ~30% → ganancia total ~50% → <strong>gana</strong>.</li>
+      </ul>
+
+      <blockquote>
+        El plazo fijo sirve para estacionar plata por días o semanas. Para objetivos de mediano/largo plazo, CEDEARs y ONs suelen ser mejores.
+      </blockquote>
+
+      <div class="callout" style="border-left-color:#10b981;background:rgba(16,185,129,0.08);">
+        <div class="callout-title" style="color:#10b981;"><i data-lucide="check-circle" class="w-4 h-4"></i> Resumen</div>
+        <p class="mb-0">El plazo fijo es seguro pero no te hace ganarle a la inflación. Si querés que tu dinero crezca de verdad, necesitás instrumentos como CEDEARs u ONs.</p>
+      </div>
+    `
+  },
+  'cuanto-dinero-necesito': {
+    intro: `
+      <p>Una de las excusas más comunes para no empezar es "no tengo suficiente plata". La realidad es que <strong>podés arrancar con muy poco</strong>.</p>
+
+      <div class="callout">
+        <div class="callout-title"><i data-lucide="wallet" class="w-4 h-4"></i> Buenas noticias</div>
+        <p class="mb-0">No necesitás millones. Con montos accesibles podés comprar CEDEARs, ONs o FCI desde el primer día.</p>
+      </div>
+
+      <h2><i data-lucide="shopping-cart" class="w-5 h-5 text-emerald-400"></i> Mínimos por instrumento</h2>
+      <ul>
+        <li><strong>CEDEARs:</strong> algunos como KO (Coca-Cola) pueden comprarse por \$2.000-\$5.000. AAPL está alrededor de \$8.000-\$15.000.</li>
+        <li><strong>ONs:</strong> el mínimo suele ser 1 ON (entre \$10.000 y \$50.000 dependiendo del emisor).</li>
+        <li><strong>FCI:</strong> muchos aceptan desde \$500 o \$1.000. Es la puerta de entrada más baja.</li>
+        <li><strong>Bonos argentinos:</strong> como AL30 o GD30, se compran desde \$5.000-\$10.000.</li>
+      </ul>
+
+      <h2><i data-lucide="target" class="w-5 h-5 text-indigo-400"></i> Estrategias para arrancar con poco</h2>
+      <ul>
+        <li><strong>Empezá con un FCI de renta fija:</strong> con \$1.000 ya estás diversificado.</li>
+        <li><strong>Comprá 1 CEDEAR por mes:</strong> construís posición de a poco.</li>
+        <li><strong>Usá la compra fraccionada:</strong> algunos brokers permiten comprar fracciones de CEDEAR.</li>
+      </ul>
+
+      <h2><i data-lucide="alert-triangle" class="w-5 h-5 text-amber-400"></i> Cuidado con las comisiones</h2>
+      <p>Si operás montos muy chicos, las comisiones del broker pueden comerte una parte importante de la ganancia. Buscá brokers con comisiones fijas bajas o gratis para montos chicos.</p>
+
+      <blockquote>
+        "Arrancá con lo que tengas. \$2.000 invertidos rinden más que \$2.000 quietos, y el hábito vale mucho más que el monto inicial."
+      </blockquote>
+
+      <div class="callout" style="border-left-color:#10b981;background:rgba(16,185,129,0.08);">
+        <div class="callout-title" style="color:#10b981;"><i data-lucide="check-circle" class="w-4 h-4"></i> Resumen</div>
+        <p class="mb-0">Con \$1.000-\$5.000 ya podés empezar. Lo importante no es el monto, sino adquirir el hábito de invertir periódicamente.</p>
+      </div>
+    `
+  },
+  'que-es-byma': {
+    intro: `
+      <p>Cuando operás en la bolsa argentina, el nombre que más escuchás es <strong>BYMA</strong> (Bolsas y Mercados Argentinos). Es el lugar donde se ejecutan todas las órdenes de compra y venta.</p>
+
+      <div class="callout">
+        <div class="callout-title"><i data-lucide="building" class="w-4 h-4"></i> Idea clave</div>
+        <p class="mb-0">BYMA es el "mercado" donde se encuentran compradores y vendedores. Tu broker envía tu orden a BYMA y allí se ejecuta.</p>
+      </div>
+
+      <h2><i data-lucide="workflow" class="w-5 h-5 text-indigo-400"></i> ¿Cómo se compone el mercado argentino?</h2>
+      <ul>
+        <li><strong>BYMA:</strong> mercado de acciones, CEDEARs, bonos, ONs. Es el principal.</li>
+        <li><strong>MAE:</strong> Mercado Abierto Electrónico. Para operaciones mayoristas de bonos y ONs.</li>
+        <li><strong>Caja de Valores:</strong> el depósito central. Guarda tus activos digitalmente. Cuando comprás, la tenencia queda registrada ahí.</li>
+        <li><strong>CNV:</strong> Comisión Nacional de Valores. Es el ente regulador que controla a brokers y mercados.</li>
+      </ul>
+
+      <h2><i data-lucide="clock" class="w-5 h-5 text-amber-400"></i> Horarios de operación</h2>
+      <ul>
+        <li><strong>Apertura:</strong> 11:00 AM (pre-market desde 10:30 para algunos activos).</li>
+        <li><strong>Cierre:</strong> 17:00 HS.</li>
+        <li><strong>Subasta de cierre:</strong> 16:55 a 17:00.</li>
+      </ul>
+
+      <h2><i data-lucide="lock" class="w-5 h-5 text-emerald-400"></i> ¿Por qué es seguro?</h2>
+      <p>Porque BYMA es una sociedad autorizada y controlada por la CNV. Cada operación se registra, liquida y custodia. Vos no le "prestás" los activos a nadie: quedan en la Caja de Valores a tu nombre.</p>
+
+      <blockquote>
+        Cuando comprás un CEDEAR, no le comprás a tu broker. Le comprás a otro inversor a través de BYMA. El broker es solo el intermediario.
+      </blockquote>
+
+      <div class="callout" style="border-left-color:#10b981;background:rgba(16,185,129,0.08);">
+        <div class="callout-title" style="color:#10b981;"><i data-lucide="check-circle" class="w-4 h-4"></i> Resumen</div>
+        <p class="mb-0">BYMA es el corazón del mercado argentino. Vos operás a través de un broker, pero la ejecución y custodia están respaldadas por toda una infraestructura regulada.</p>
+      </div>
+    `
+  },
+  'guia-tipos-de-cambio': {
+    intro: `
+      <p>En Argentina conviven múltiples tipos de cambio. Entender cada uno es clave para saber cuánto vale realmente lo que comprás y vendés.</p>
+
+      <h2><i data-lucide="banknote" class="w-5 h-5 text-amber-400"></i> Dólar Blue</h2>
+      <p>Se compra y vende en el mercado informal ("cuevas"). No está regulado. Sirve como referencia, pero no se puede usar para operar en el mercado financiero.</p>
+
+      <h2><i data-lucide="landmark" class="w-5 h-5 text-indigo-400"></i> Dólar MEP (Bolsa)</h2>
+      <p>Se obtiene comprando un bono en pesos y vendiéndolo en dólares <strong>en el mismo día</strong>. Es el más usado para dolarizarse desde una cuenta de broker sin límite mensual.</p>
+
+      <h2><i data-lucide="globe" class="w-5 h-5 text-emerald-400"></i> Dólar CCL (Contado con Liquidación)</h2>
+      <p>Es similar al MEP pero tarda <strong>2 días hábiles</strong> en liquidarse. Se usa cuando querés enviar dólares a una cuenta en el exterior. Es el que importa para los CEDEARs.</p>
+
+      <h2><i data-lucide="credit-card" class="w-5 h-5 text-blue-400"></i> Dólar Tarjeta</h2>
+      <p>Se aplica a consumos en dólares con tarjeta de crédito. Es el CCL oficial más impuestos (30% + 35% aprox.). Es el más caro de todos.</p>
+
+      <h2><i data-lucide="piggy-bank" class="w-5 h-5 text-amber-400"></i> Dólar Ahorro</h2>
+      <p>Se puede comprar hasta u$s 200 por mes si no recibiste subsidios o ayuda del Estado. Tiene impuestos (alrededor del 60% sobre el valor oficial).</p>
+
+      <blockquote>
+        Para el inversor de CEDEARs, el dólar que importa es el CCL. El resto son útiles para otros objetivos (ahorro, viajes, consumos).
+      </blockquote>
+
+      <div class="callout" style="border-left-color:#10b981;background:rgba(16,185,129,0.08);">
+        <div class="callout-title" style="color:#10b981;"><i data-lucide="check-circle" class="w-4 h-4"></i> Resumen</div>
+        <p class="mb-0">Cada tipo de cambio tiene un uso distinto. Para invertir, seguí el CCL. Para ahorrar sin riesgo, el MEP es más simple y barato de impuestos.</p>
+      </div>
+    `
+  },
+  'perfil-inversor': {
+    intro: `
+      <p>Antes de comprar tu primer activo, conviene saber <strong>qué tipo de inversor sos</strong>. No es lo mismo invertir para within 3 meses que para 10 años, ni tener aversión al riesgo que animarse a la volatilidad.</p>
+
+      <h2><i data-lucide="umbrella" class="w-5 h-5 text-emerald-400"></i> Perfil Conservador</h2>
+      <ul>
+        <li><strong>Objetivo:</strong> preservar el capital, ganarle a la inflación.</li>
+        <li><strong>Horizonte:</strong> corto a mediano plazo (6 meses - 2 años).</li>
+        <li><strong>Reacción a pérdidas:</strong> no tolera perder plata ni temporalmente.</li>
+        <li><strong>Instrumentos:</strong> ONs grado inversión, FCI renta fija, bonos cortos.</li>
+      </ul>
+
+      <h2><i data-lucide="balance-scale" class="w-5 h-5 text-indigo-400"></i> Perfil Moderado</h2>
+      <ul>
+        <li><strong>Objetivo:</strong> crecer con control.</li>
+        <li><strong>Horizonte:</strong> mediano plazo (2 - 5 años).</li>
+        <li><strong>Reacción a pérdidas:</strong> acepta bajas temporales de hasta 10-15%.</li>
+        <li><strong>Instrumentos:</strong> mix de CEDEARs defensivos + ONs + FCI mixto.</li>
+      </ul>
+
+      <h2><i data-lucide="rocket" class="w-5 h-5 text-amber-400"></i> Perfil Agresivo</h2>
+      <ul>
+        <li><strong>Objetivo:</strong> máxima rentabilidad posible.</li>
+        <li><strong>Horizonte:</strong> largo plazo (5+ años).</li>
+        <li><strong>Reacción a pérdidas:</strong> acepta caídas de 30-40% sin vender.</li>
+        <li><strong>Instrumentos:</strong> CEDEARs tecnológicos, acciones argentinas, ETFs apalancados.</li>
+      </ul>
+
+      <h2><i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i> Autoevaluación rápida</h2>
+      <p>Respondé estas preguntas para orientarte:</p>
+      <ul>
+        <li>Si tu cartera cae 20% en un mes, ¿vendés todo? → <strong>Conservador</strong></li>
+        <li>¿Esperás unos meses a que se recupere? → <strong>Moderado</strong></li>
+        <li>¿Aprovechás para comprar más barato? → <strong>Agresivo</strong></li>
+      </ul>
+
+      <blockquote>
+        No hay perfil correcto o incorrecto. Hay un perfil que se adapta a tu situación actual. Y puede cambiar con el tiempo.
+      </blockquote>
+
+      <div class="callout" style="border-left-color:#10b981;background:rgba(16,185,129,0.08);">
+        <div class="callout-title" style="color:#10b981;"><i data-lucide="check-circle" class="w-4 h-4"></i> Resumen</div>
+        <p class="mb-0">Conocé tu perfil antes de invertir. Elegir instrumentos que no matchean con tu tolerancia al riesgo es la receta para vender en el peor momento.</p>
+      </div>
+    `
+  },
+  'cuando-el-mercado-se-desploma': {
+    intro: `
+      <p>Tarde o temprano, el mercado tiene un mal día (o un mal mes). En Argentina pasa seguido. Saber cómo reaccionar es lo que separa al inversor experimentado del que pierde plata por pánico.</p>
+
+      <div class="callout">
+        <div class="callout-title"><i data-lucide="heart-pulse" class="w-4 h-4"></i> Primera regla</div>
+        <p class="mb-0">No tomes decisiones bajo pánico. Las caídas bruscas suelen ser temporales. Vender en el peor momento es el error más caro.</p>
+      </div>
+
+      <h2><i data-lucide="history" class="w-5 h-5 text-indigo-400"></i> Ejemplos de caídas históricas</h2>
+      <ul>
+        <li><strong>2020 (Covid):</strong> el S&P500 cayó ~34% en 1 mes. Un año después estaba en máximos históricos.</li>
+        <li><strong>2022 (Argentina):</strong> los CEDEARs cayeron ~25% por suba de tasas en EE.UU. En 2023 se recuperaron con fuerza.</li>
+        <li><strong>2024:</strong> volatilidad por ruido político local. Los que mantuvieron posición recuperaron en meses.</li>
+      </ul>
+
+      <h2><i data-lucide="brain" class="w-5 h-5 text-amber-400"></i> ¿Qué hacer durante una caída?</h2>
+      <ul>
+        <li><strong>No entres en pánico:</strong> revisá por qué caés. Si es el mercado en general, no es culpa de tu activo.</li>
+        <li><strong>No mires la cotización 20 veces por día:</strong> solo genera ansiedad.</li>
+        <li><strong>Si tenés efectivo, aprovechá:</strong> comprar en baja se llama "promediar" y es una estrategia de largo plazo.</li>
+        <li><strong>Revisá tu tesis inicial:</strong> si la razón por la que compraste el activo sigue vigente, mantené.</li>
+      </ul>
+
+      <h2><i data-lucide="alert-triangle" class="w-5 h-5 text-red-400"></i> Cuándo SÍ vender</h2>
+      <ul>
+        <li><strong>Cambiaron los fundamentos:</strong> la empresa quebró, el emisor de la ON no paga.</li>
+        <li><strong>Necesitás la plata:</strong> porque perdiste el trabajo o tenés una urgencia real.</li>
+        <li><strong>Encontraste una inversión mucho mejor:</strong> pero después de analizar con calma.</li>
+      </ul>
+
+      <blockquote>
+        "El mercado es un mecanismo que transfiere dinero del impaciente al paciente." — Warren Buffett
+      </blockquote>
+
+      <div class="callout" style="border-left-color:#10b981;background:rgba(16,185,129,0.08);">
+        <div class="callout-title" style="color:#10b981;"><i data-lucide="check-circle" class="w-4 h-4"></i> Resumen</div>
+        <p class="mb-0">Las caídas son normales. El que vende en pánico pierde; el que espera o compra más barato, gana a largo plazo.</p>
+      </div>
+    `
+  },
+  'leer-cotizacion-bid-ask': {
+    intro: `
+      <p>Cuando abrís la pantalla de tu broker o de AR-CEDEAR Terminal, ves números que pueden confundir al principio. Dos de los más importantes son el <strong>bid</strong> y el <strong>ask</strong>.</p>
+
+      <h2><i data-lucide="arrow-down" class="w-5 h-5 text-red-400"></i> Bid: precio de compra</h2>
+      <p>Es el precio <strong>más alto</strong> que alguien está dispuesto a pagar por el activo en este momento. Si querés <strong>vender</strong> ya, vas a recibir aproximadamente el bid.</p>
+
+      <h2><i data-lucide="arrow-up" class="w-5 h-5 text-green-400"></i> Ask: precio de venta</h2>
+      <p>Es el precio <strong>más bajo</strong> al que alguien está dispuesto a vender. Si querés <strong>comprar</strong> ya, vas a pagar aproximadamente el ask.</p>
+
+      <h2><i data-lucide="move-horizontal" class="w-5 h-5 text-amber-400"></i> Spread: la diferencia</h2>
+      <p>La diferencia entre bid y ask se llama <strong>spread</strong>. En activos líquidos (como AAPL o KO), el spread es chico (0.1-0.5%). En activos poco operados, puede ser grande (2-5%).</p>
+      <p><strong>Ejemplo:</strong> Si AAPL tiene bid \$9.800 y ask \$9.850, el spread es \$50 (0.5%). Comprás a \$9.850 y si vendés inmediato recibís \$9.800 — perdés el spread. Por eso conviene mantener las posiciones.</p>
+
+      <h2><i data-lucide="bar-chart-3" class="w-5 h-5 text-indigo-400"></i> Volumen</h2>
+      <p>Es la cantidad de activos que se operaron en el día. Más volumen = más liquidez = spreads más chicos. Si ves un activo con volumen muy bajo, cuidado al entrar y salir.</p>
+
+      <h2><i data-lucide="eye" class="w-5 h-5 text-emerald-400"></i> Precio de cierre</h2>
+      <p>Es el precio al que se opera el activo en la subasta de cierre de BYMA (17:00 HS). Muchos lo usan como referencia del día, pero no refleja lo que vas a pagar mañana.</p>
+
+      <blockquote>
+        "No te guíes por el precio de cierre solo. Mirá el bid/ask actual para saber cuánto vale realmente lo que querés comprar o vender ahora."
+      </blockquote>
+
+      <div class="callout" style="border-left-color:#10b981;background:rgba(16,185,129,0.08);">
+        <div class="callout-title" style="color:#10b981;"><i data-lucide="check-circle" class="w-4 h-4"></i> Resumen</div>
+        <p class="mb-0">Bid = compran, Ask = venden, Spread = diferencia. Para activos con spread grande, usá órdenes límite en vez de comprar a mercado.</p>
+      </div>
+    `
+  },
+  'costo-de-no-invertir': {
+    intro: `
+      <p>A veces el mayor riesgo no es perder plata invirtiendo, sino <strong>no invertir nada</strong>. Este artículo muestra con números lo que cuesta dejar los pesos quietos.</p>
+
+      <div class="callout" style="border-left-color:#f59e0b;background:rgba(245,158,11,0.08);">
+        <div class="callout-title" style="color:#f59e0b;"><i data-lucide="alert-triangle" class="w-4 h-4"></i> Dato clave</div>
+        <p class="mb-0">Con inflación del 40% anual, \$100.000 pierden \$40.000 de poder de compra en 12 meses sin moverlos.</p>
+      </div>
+
+      <h2><i data-lucide="table" class="w-5 h-5 text-indigo-400"></i> Simulación: \$10.000 en 5 años</h2>
+      <p>Supongamos que hoy tenés \$10.000 y no los tocás. Con inflación anual promedio del 40%, en 5 años:</p>
+      <ul>
+        <li><strong>Año 1:</strong> valen \$7.140 en poder de compra real.</li>
+        <li><strong>Año 2:</strong> valen \$5.100.</li>
+        <li><strong>Año 3:</strong> valen \$3.640.</li>
+        <li><strong>Año 4:</strong> valen \$2.600.</li>
+        <li><strong>Año 5:</strong> valen <strong>\$1.860</strong>.</li>
+      </ul>
+      <p>Perdiste más del 80% de tu poder de compra sin darte cuenta.</p>
+
+      <h2><i data-lucide="trending-up" class="w-5 h-5 text-emerald-400"></i> La alternativa</h2>
+      <p>Si esos mismos \$10.000 los invertías en un CEDEAR de Apple (que rindió en promedio ~35% en USD + devaluación del peso), podrías haber multiplicado tu capital en lugar de perderlo.</p>
+
+      <h2><i data-lucide="clock" class="w-5 h-5 text-amber-400"></i> El costo de esperar</h2>
+      <p>Cada mes que pasás sin invertir, la inflación te come un pedazo. No hace falta "timear" el mercado perfecto. Lo que importa es <strong>el tiempo en el mercado</strong>, no tratar de adivinar el momento exacto.</p>
+
+      <blockquote>
+        "El mejor día para empezar a invertir fue ayer. El segundo mejor es hoy. Cada día que pasa sin invertir, la inflación gana."
+      </blockquote>
+
+      <div class="callout" style="border-left-color:#10b981;background:rgba(16,185,129,0.08);">
+        <div class="callout-title" style="color:#10b981;"><i data-lucide="check-circle" class="w-4 h-4"></i> Resumen</div>
+        <p class="mb-0">El verdadero riesgo no es invertir y perder. Es no invertir y perder <strong>seguro</strong> por inflación.</p>
+      </div>
+    `
+  },
+  'glosario-financiero': {
+    intro: `
+      <p>Una guía rápida de los términos más usados en el mercado argentino. Volvé a esta página cada vez que encuentres una palabra que no entiendas.</p>
+
+      <h2><i data-lucide="book" class="w-5 h-5 text-indigo-400"></i> A - C</h2>
+      <ul>
+        <li><strong>Acción:</strong> parte del capital de una empresa. Si tenés una acción, sos dueño de una fracción de esa compañía.</li>
+        <li><strong>Amortización:</strong> devolución del capital prestado (en una ON o bono), puede ser al vencimiento o en cuotas.</li>
+        <li><strong>Ask:</strong> precio al que alguien ofrece vender un activo.</li>
+        <li><strong>Bid:</strong> precio al que alguien ofrece comprar un activo.</li>
+        <li><strong>Bono:</strong> deuda emitida por un gobierno o empresa. Similar a una ON pero generalmente soberano.</li>
+        <li><strong>BYMA:</strong> Bolsas y Mercados Argentinos. El mercado donde se opera.</li>
+        <li><strong>Caja de Valores:</strong> depositaria central de activos financieros en Argentina.</li>
+        <li><strong>CCL (Contado con Liquidación):</strong> tipo de cambio usado para comprar dólares y enviarlos al exterior.</li>
+        <li><strong>CEDEAR:</strong> Certificado de Depósito Argentino. Representa una acción extranjera operando en el mercado local.</li>
+        <li><strong>CNV:</strong> Comisión Nacional de Valores. Regula el mercado de capitales argentino.</li>
+        <li><strong>Cupón:</strong> pago de interés periódico de un bono u ON.</li>
+      </ul>
+
+      <h2><i data-lucide="book" class="w-5 h-5 text-emerald-400"></i> D - L</h2>
+      <ul>
+        <li><strong>Dividendo:</strong> parte de la ganancia de una empresa que se reparte entre sus accionistas.</li>
+        <li><strong>Diversificación:</strong> estrategia de distribuir la inversión entre varios activos para reducir riesgo.</li>
+        <li><strong>FCI (Fondo Común de Inversión):</strong> vehículo que junta dinero de muchos inversores para armar una cartera.</li>
+        <li><strong>Inflación:</strong> aumento generalizado de precios. Reduce el poder de compra de la moneda.</li>
+        <li><strong>Interés compuesto:</strong> ganar intereses sobre intereses ya generados. Es el motor del crecimiento a largo plazo.</li>
+        <li><strong>Liquidez:</strong> facilidad para comprar o vender un activo sin afectar su precio.</li>
+      </ul>
+
+      <h2><i data-lucide="book" class="w-5 h-5 text-amber-400"></i> M - Z</h2>
+      <ul>
+        <li><strong>MEP:</strong> dólar Bolsa. Se obtiene comprando y vendiendo bonos en pesos/dólares.</li>
+        <li><strong>ON (Obligación Negociable):</strong> deuda de una empresa privada. Pagan intereses periódicos.</li>
+        <li><strong>Perfil del inversor:</strong> clasificación según tolerancia al riesgo (conservador, moderado, agresivo).</li>
+        <li><strong>Ratio de conversión:</strong> cuántos CEDEARs equivalen a una acción real en el exterior.</li>
+        <li><strong>Renta fija:</strong> instrumentos que pagan un interés conocido (bonos, ONs, plazos fijos).</li>
+        <li><strong>Renta variable:</strong> instrumentos cuyo rendimiento no está garantizado (acciones, CEDEARs).</li>
+        <li><strong>Spread:</strong> diferencia entre el precio de compra (bid) y venta (ask).</li>
+        <li><strong>Ticker:</strong> código de identificación de un activo (ej: AAPL para Apple, KO para Coca-Cola).</li>
+        <li><strong>Volatilidad:</strong> magnitud de las variaciones de precio. Alta volatilidad = más riesgo y potencial de ganancia.</li>
+      </ul>
+
+      <blockquote>
+        "Conocer los términos es el primer paso para sentirte seguro en el mundo de las inversiones."
+      </blockquote>
+    `
+  },
+  'principales-brokers-argentina': {
+    intro: `
+      <p>Elegir <strong>dónde operar</strong> es una de las primeras decisiones que tenés que tomar. En Argentina hay varios brokers regulados. Acá te contamos los principales para que compares.</p>
+
+      <div class="callout">
+        <div class="callout-title"><i data-lucide="shield-check" class="w-4 h-4"></i> Todos están regulados por CNV</div>
+        <p class="mb-0">Los brokers de esta lista están registrados en la Comisión Nacional de Valores. Tus activos están en la Caja de Valores a tu nombre, separados del patrimonio del broker.</p>
+      </div>
+
+      <h2><i data-lucide="building-2" class="w-5 h-5 text-indigo-400"></i> Invertir Online (IOL)</h2>
+      <p><strong>IOL</strong> es uno de los brokers más elegidos por su equilibrio entre costo y facilidad de uso.</p>
+      <ul>
+        <li><strong>Comisiones:</strong> bajas, con promociones frecuentes para operar gratis los primeros meses.</li>
+        <li><strong>Plataforma:</strong> web y app intuitivas. Ideal para principiantes.</li>
+        <li><strong>Variedad:</strong> acciones, CEDEARs, ONs, bonos, FCI, futuros, opciones.</li>
+        <li><strong>Atención:</strong> soporte por chat, mail y teléfono.</li>
+        <li><strong>Ideal para:</strong> quien arranca y quiere una plataforma simple + comisiones razonables.</li>
+      </ul>
+
+      <h2><i data-lucide="building-2" class="w-5 h-5 text-emerald-400"></i> Inviu</h2>
+      <p><strong>Inviu</strong> se destaca por ser 100% digital y tener un enfoque moderno.</p>
+      <ul>
+        <li><strong>Comisiones:</strong> cero comisiones para compras de CEDEARs desde \$0 (con límites). Muy atractivo para montos chicos.</li>
+        <li><strong>Plataforma:</strong> app-first, diseñada para el celular. Experiencia tipo "fintech".</li>
+        <li><strong>Variedad:</strong> CEDEARs, ONs, bonos, FCI.</li>
+        <li><strong>Diferenciador:</strong> se integra con Cuenta DNI (Banco Provincia) y tiene plazos fijos.</li>
+        <li><strong>Ideal para:</strong> quien opera desde el celular y busca cero comisiones.</li>
+      </ul>
+
+      <h2><i data-lucide="building-2" class="w-5 h-5 text-amber-400"></i> Balanz</h2>
+      <p><strong>Balanz</strong> es conocido por su calidad de research y análisis de mercado.</p>
+      <ul>
+        <li><strong>Comisiones:</strong> medias-altas, pero incluyen acceso a informes y recomendaciones de expertos.</li>
+        <li><strong>Plataforma:</strong> web robusta + app. Herramientas de análisis avanzadas.</li>
+        <li><strong>Variedad:</strong> CEDEARs, ONs, bonos, FCI, futuros, opciones, ETFs.</li>
+        <li><strong>Diferenciador:</strong> equipo de Research y asesores dedicados para perfiles +高端.</li>
+        <li><strong>Ideal para:</strong> inversores que valoran el análisis profesional y están dispuestos a pagar por él.</li>
+      </ul>
+
+      <h2><i data-lucide="building-2" class="w-5 h-5 text-blue-400"></i> PPI (Personal Portfolio Investments)</h2>
+      <p><strong>PPI</strong> es uno de los brokers con más trayectoria y variedad de productos.</p>
+      <ul>
+        <li><strong>Comisiones:</strong> competitivas. Tienen planes con costo fijo mensual para operadores frecuentes.</li>
+        <li><strong>Plataforma:</strong> web profesional (PPI Desktop) + app. Gráficos y herramientas avanzadas.</li>
+        <li><strong>Variedad:</strong> CEDEARs, ONs, bonos, FCI, futuros, opciones, cauciones, fideicomisos.</li>
+        <li><strong>Diferenciador:</strong> plataforma muy completa para quien quiere hacer análisis técnico y fundamental.</li>
+        <li><strong>Ideal para:</strong> inversores de nivel intermedio/avanzado que quieren herramientas profesionales.</li>
+      </ul>
+
+      <h2><i data-lucide="table" class="w-5 h-5 text-indigo-400"></i> Comparativa rápida</h2>
+      <ul>
+        <li><strong>Más barato para empezar:</strong> Inviu (sin comisiones en CEDEARs).</li>
+        <li><strong>Mejor relación costo-calidad:</strong> IOL.</li>
+        <li><strong>Mejor research:</strong> Balanz.</li>
+        <li><strong>Más completo:</strong> PPI.</li>
+      </ul>
+
+      <blockquote>
+        No hay un broker "mejor" para todos. El mejor es el que se adapta a tus necesidades, montos y estilo de inversión.
+      </blockquote>
+
+      <div class="callout" style="border-left-color:#10b981;background:rgba(16,185,129,0.08);">
+        <div class="callout-title" style="color:#10b981;"><i data-lucide="check-circle" class="w-4 h-4"></i> Recomendación</div>
+        <p class="mb-0">Si estás empezando: IOL o Inviu por su simplicidad y costos bajos. Si ya tenés experiencia: PPI o Balanz por sus herramientas y research.</p>
+      </div>
+    `
   }
 };
