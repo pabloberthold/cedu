@@ -70,6 +70,56 @@
       "date": "2026-04-10",
       "tags": ["broker", "seguridad", "principiantes"],
       "readTime": "5 min"
+    },
+    {
+      "id": "fondos-comunes-inversion",
+      "title": "Fondos Comunes de Inversión: la forma más simple de diversificar",
+      "summary": "Descubrí qué son los FCI, sus tipos (renta fija, variable, mixtos, money market), ventajas, desventajas y cómo elegir el fondo adecuado para tu perfil.",
+      "cover": "https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-05-01",
+      "tags": ["fci", "fondos", "renta fija", "basico", "diversificación"],
+      "readTime": "6 min"
+    },
+    {
+      "id": "impuestos-para-inversores",
+      "title": "Impuestos para inversores: Ganancias y Bienes Personales",
+      "summary": "Guía clara sobre cómo impactan los principales impuestos en tus inversiones en CEDEARs y ONs, con consejos prácticos para mantener todo en orden.",
+      "cover": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-05-10",
+      "tags": ["impuestos", "ganancias", "bienes personales", "intermedio"],
+      "readTime": "5 min"
+    },
+    {
+      "id": "diversificacion-cartera",
+      "title": "Diversificación de cartera: no apuestes todo a un solo activo",
+      "summary": "Aprendé a distribuir tu capital entre distintos instrumentos, sectores y monedas para reducir el riesgo sin sacrificar rentabilidad potencial.",
+      "cover": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-05-18",
+      "tags": ["diversificación", "riesgo", "cartera", "asset allocation", "intermedio"],
+      "readTime": "5 min"
+    },
+    {
+      "id": "guia-primer-inversion",
+      "title": "Guía paso a paso: tu primera inversión en el mercado argentino",
+      "summary": "Desde abrir cuenta en un broker hasta ejecutar tu primera compra: una guía concreta para dar el primer paso sin vueltas.",
+      "cover": "https://images.unsplash.com/photo-1518186233392-c232efbf2373?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-05-25",
+      "tags": ["guía", "paso a paso", "principiantes", "práctico"],
+      "readTime": "4 min"
+    },
+    {
+      "id": "riesgo-cambiario-vs-mercado",
+      "title": "Riesgo cambiario vs riesgo de mercado: cuál es cuál",
+      "summary": "Entendé la diferencia entre el riesgo que viene del dólar y el que viene del activo mismo, y cómo se combinan en CEDEARs y ONs.",
+      "cover": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80",
+      "author": "AR-CEDEAR Team",
+      "date": "2026-06-01",
+      "tags": ["riesgo", "dólar", "mercado", "cambiario", "intermedio"],
+      "readTime": "5 min"
     }
   ]
 }
