@@ -490,13 +490,13 @@
       <div class="glass-panel rounded-2xl flex flex-col overflow-hidden shadow-xl">
         <div id="accordion-cedears-header" class="px-5 py-4 border-b border-slate-800 bg-slate-900/40 flex items-center justify-between cursor-pointer hover:bg-slate-900/60 transition-colors select-none">
           <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-            <i data-lucide="layout-list" class="w-4 h-4 text-indigo-400"></i> Listado de CEDEARs
+            <i data-lucide="layout-list" class="w-4 h-4 text-indigo-400"></i> Cartera Tecnológica
             <span id="cedears-count" class="text-[10px] bg-indigo-500/20 text-indigo-300 px-1.5 py-0.5 rounded font-mono">0</span>
             <div class="explain-note" style="display:none;">CEDEARs son certificados que representan acciones de empresas extranjeras (Apple, Tesla, etc.). Cada uno tiene un ratio que indica cuántos equivalen a 1 acción real.</div>
           </h3>
-          <i data-lucide="chevron-down" id="accordion-cedears-arrow" class="accordion-arrow w-4 h-4 text-slate-500"></i>
+          <i data-lucide="chevron-down" id="accordion-cedears-arrow" class="accordion-arrow collapsed w-4 h-4 text-slate-500"></i>
         </div>
-        <div id="accordion-cedears-content" class="accordion-content" style="max-height: 500px;">
+        <div id="accordion-cedears-content" class="accordion-content" style="max-height: 0;">
           <div id="cedear-list-container" class="overflow-y-auto p-4 flex flex-col gap-2.5" style="max-height: 500px;">
             <div class="flex items-center justify-center py-12">
               <div class="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
@@ -513,12 +513,31 @@
             <span id="ons-count" class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-mono">0</span>
             <div class="explain-note" style="display:none;">ON = Obligación Negociable. Son deuda de empresas argentinas (YPF, Pampa, Cresud, etc.). Pagan intereses en dólares periódicamente (cupones).</div>
           </h3>
-          <i data-lucide="chevron-down" id="accordion-ons-arrow" class="accordion-arrow w-4 h-4 text-slate-500"></i>
+          <i data-lucide="chevron-down" id="accordion-ons-arrow" class="accordion-arrow collapsed w-4 h-4 text-slate-500"></i>
         </div>
-        <div id="accordion-ons-content" class="accordion-content" style="max-height: 500px;">
+        <div id="accordion-ons-content" class="accordion-content" style="max-height: 0;">
           <div id="on-list-container" class="overflow-y-auto p-4 flex flex-col gap-2.5" style="max-height: 500px;">
             <div class="flex items-center justify-center py-12">
               <div class="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCORDION TOP30 -->
+      <div class="glass-panel rounded-2xl flex flex-col overflow-hidden shadow-xl">
+        <div id="accordion-top30-header" class="px-5 py-4 border-b border-slate-800 bg-slate-900/40 flex items-center justify-between cursor-pointer hover:bg-slate-900/60 transition-colors select-none">
+          <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-400"></i> CEDEARs más operados
+            <span id="top30-count" class="text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded font-mono">0</span>
+            <div class="explain-note" style="display:none;">Ranking de los 30 CEDEARs con mayor volumen operado en BYMA. Incluye tecnología, ETFs, energía y consumo.</div>
+          </h3>
+          <i data-lucide="chevron-down" id="accordion-top30-arrow" class="accordion-arrow collapsed w-4 h-4 text-slate-500"></i>
+        </div>
+        <div id="accordion-top30-content" class="accordion-content" style="max-height: 0;">
+          <div id="top30-list-container" class="overflow-y-auto p-4 flex flex-col gap-2.5" style="max-height: 500px;">
+            <div class="flex items-center justify-center py-12">
+              <div class="w-8 h-8 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
             </div>
           </div>
         </div>
@@ -889,6 +908,7 @@
     const state = {
       cedears: [],
       obligaciones: [],
+      top30: [],
       selectedTicker: 'IBIT',
       timeframe: '1y',
       chartMode: 'USD',
@@ -1235,7 +1255,8 @@
       // 1. Cargar JSONs locales (cedears + obligaciones)
       await Promise.all([
         loadCedearsJSON(),
-        loadONsJSON()
+        loadONsJSON(),
+        loadTop30JSON()
       ]);
 
       // 2. Renderizar sidebar inmediatamente con datos del JSON
@@ -1327,6 +1348,25 @@
         console.error('❌ Error cargando cedears.json:', e);
         showError('No se pudo cargar cedears.json. Revisá que el archivo esté en la misma carpeta que index.html');
         state.cedears = [];
+      }
+    }
+
+    async function loadTop30JSON() {
+      const url = `top30.json?v=${Date.now()}`;
+      try {
+        const r = await fetch(url, { cache: 'no-store' });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const data = await r.json();
+        if (!Array.isArray(data)) throw new Error('JSON no es array');
+        state.top30 = data.map(t => ({
+          ...t,
+          ratio: state.customRatios[t.ticker] || t.ratio
+        }));
+        console.log(`✅ top30.json cargado: ${state.top30.length} CEDEARs más operados`);
+      } catch (e) {
+        console.error('❌ Error cargando top30.json:', e);
+        showError('No se pudo cargar top30.json. Revisá que el archivo esté en la misma carpeta que index.html');
+        state.top30 = [];
       }
     }
 
@@ -1787,7 +1827,8 @@
       
       // Buscar el activo (puede ser CEDEAR o ON)
       const asset = state.cedears.find(c => c.ticker === ticker)
-                 || state.obligaciones.find(o => o.ticker === ticker);
+                 || state.obligaciones.find(o => o.ticker === ticker)
+                 || state.top30.find(t => t.ticker === ticker);
       
       if (!asset) {
         showSpinner(false);
@@ -2088,7 +2129,15 @@
       if (!sel) return;
       sel.innerHTML = '';
       
+      const mergedTickers = new Set();
       const allAssets = [...state.cedears, ...state.obligaciones];
+      allAssets.forEach(a => mergedTickers.add(a.ticker));
+      state.top30.forEach(t => {
+        if (!mergedTickers.has(t.ticker)) {
+          allAssets.push(t);
+          mergedTickers.add(t.ticker);
+        }
+      });
       allAssets.forEach(a => {
         const opt = document.createElement('option');
         opt.value = a.ticker;
@@ -2239,6 +2288,7 @@
     function renderSidebar() {
       renderCedearsList();
       renderONsList();
+      renderTop30List();
     }
 
     function renderCedearsList() {
@@ -2373,6 +2423,70 @@
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
+    function renderTop30List() {
+      const container = document.getElementById('top30-list-container');
+      const countEl = document.getElementById('top30-count');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const filtered = state.top30.filter(t => {
+        const okSearch = t.ticker.toLowerCase().includes(state.searchQuery.toLowerCase())
+                      || t.nombre.toLowerCase().includes(state.searchQuery.toLowerCase());
+        const okFav = !state.showFavoritesOnly || state.favorites.includes(t.ticker);
+        return okSearch && okFav;
+      });
+
+      countEl.innerText = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center text-slate-500 text-xs py-8">Sin resultados</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const isFav = state.favorites.includes(item.ticker);
+        const live = state.liveCedears[item.ticker];
+        const pct = live?.pct_change;
+        const pctColor = pct >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        const pctText = (pct !== undefined && pct !== null) ? `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%` : '—';
+
+        const logoHtml = getLogoHtml(item.ticker, 'w-8 h-8');
+
+        const div = document.createElement('div');
+        div.className = `asset-item glass-panel glass-panel-hover p-2.5 rounded-lg border flex items-center justify-between cursor-pointer transition-all duration-300 gap-3 ${
+          state.selectedTicker === item.ticker ? 'border-indigo-500 bg-indigo-950/20' : 'border-slate-800/80'
+        }`;
+        div.dataset.ticker = item.ticker;
+        div.innerHTML = `
+          ${logoHtml}
+          <div class="flex-1 min-w-0 pr-1">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="font-bold text-slate-100 font-mono-financial text-xs leading-none">${item.ticker}</span>
+              <span class="text-[8px] font-medium px-1 py-0.5 rounded bg-amber-950/40 text-amber-400 leading-none border border-amber-500/20">Top</span>
+              <span class="text-[9px] font-bold font-mono-financial ${pctColor} ml-auto leading-none">${pctText}</span>
+            </div>
+            <div class="text-[10px] text-slate-400 truncate leading-tight">${item.nombre}</div>
+          </div>
+          <button class="fav-toggle p-1 rounded hover:bg-slate-800 transition-colors shrink-0" data-ticker="${item.ticker}">
+            <i data-lucide="star" class="w-3.5 h-3.5 ${isFav ? 'fill-amber-400 text-amber-400' : 'text-slate-500'}"></i>
+          </button>
+        `;
+        div.addEventListener('click', (e) => {
+          if (e.target.closest('.fav-toggle')) return;
+          loadActiveTickerData(item.ticker);
+        });
+        container.appendChild(div);
+      });
+
+      container.querySelectorAll('.fav-toggle').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleFavorite(btn.dataset.ticker);
+        });
+      });
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
     // =========================================================================
     // WATCHLIST
     // =========================================================================
@@ -2380,7 +2494,15 @@
       const c = document.getElementById('watchlist-grid');
       if (!c) return;
       c.innerHTML = '';
+      const mergedTickers = new Set();
       const all = [...state.cedears, ...state.obligaciones];
+      all.forEach(a => mergedTickers.add(a.ticker));
+      state.top30.forEach(t => {
+        if (!mergedTickers.has(t.ticker)) {
+          all.push(t);
+          mergedTickers.add(t.ticker);
+        }
+      });
       const favs = all.filter(a => state.favorites.includes(a.ticker));
       
       if (favs.length === 0) {
@@ -2491,7 +2613,7 @@
       renderSidebar();
       renderWatchlistGrid();
       if (state.selectedTicker === ticker) {
-        const asset = state.cedears.find(c => c.ticker === ticker) || state.obligaciones.find(o => o.ticker === ticker);
+        const asset = state.cedears.find(c => c.ticker === ticker) || state.obligaciones.find(o => o.ticker === ticker) || state.top30.find(t => t.ticker === ticker);
         if (asset) renderDetailsBoard(asset);
       }
     }
@@ -2555,8 +2677,9 @@
       });
       
       // ACORDEONES — Versión robusta con clientHeight real
-      setupAccordion('accordion-cedears-header', 'accordion-cedears-content', 'accordion-cedears-arrow');
-      setupAccordion('accordion-ons-header', 'accordion-ons-content', 'accordion-ons-arrow');
+      setupAccordion('accordion-cedears-header', 'accordion-cedears-content', 'accordion-cedears-arrow', false);
+      setupAccordion('accordion-ons-header', 'accordion-ons-content', 'accordion-ons-arrow', false);
+      setupAccordion('accordion-top30-header', 'accordion-top30-content', 'accordion-top30-arrow', false);
       
       // Timeframe
       document.querySelectorAll('.tf-btn').forEach(btn => {
@@ -2598,6 +2721,7 @@
           // Actualizar en estado
           state.cedears = state.cedears.map(c => c.ticker === state.selectedTicker ? { ...c, ratio: v } : c);
           state.obligaciones = state.obligaciones.map(o => o.ticker === state.selectedTicker ? { ...o, ratio: v } : o);
+          state.top30 = state.top30.map(t => t.ticker === state.selectedTicker ? { ...t, ratio: v } : t);
           loadActiveTickerData(state.selectedTicker);
         }
       });
@@ -2616,13 +2740,13 @@
     }
 
     /** Acordeón robusto: usa max-height: scrollHeight para animar */
-    function setupAccordion(headerId, contentId, arrowId) {
+    function setupAccordion(headerId, contentId, arrowId, initialOpen = true) {
       const header = document.getElementById(headerId);
       const content = document.getElementById(contentId);
       const arrow = document.getElementById(arrowId);
       if (!header || !content || !arrow) return;
       
-      let isOpen = true;
+      let isOpen = initialOpen;
       
       header.addEventListener('click', () => {
         isOpen = !isOpen;

@@ -1,0 +1,212 @@
+[
+  {
+    "ticker": "SPY",
+    "nombre": "SPDR S&P 500 ETF Trust",
+    "ratio": 1,
+    "sector": "ETF",
+    "descripcion": "ETF que replica el S&P 500, el índice de referencia global con las 500 empresas más grandes de EE.UU."
+  },
+  {
+    "ticker": "QQQ",
+    "nombre": "Invesco QQQ Trust",
+    "ratio": 1,
+    "sector": "ETF",
+    "descripcion": "ETF del Nasdaq 100, concentrado en las mayores empresas tecnológicas y de crecimiento de EE.UU."
+  },
+  {
+    "ticker": "NVDA",
+    "nombre": "NVIDIA Corp.",
+    "ratio": 48,
+    "sector": "Semiconductores",
+    "descripcion": "Líder absoluto en GPUs e infraestructura para Inteligencia Artificial, gaming y centros de datos."
+  },
+  {
+    "ticker": "MELI",
+    "nombre": "Mercado Libre, Inc.",
+    "ratio": 1,
+    "sector": "Consumo Cíclico",
+    "descripcion": "Líder en comercio electrónico y servicios financieros digitales en América Latina."
+  },
+  {
+    "ticker": "TSLA",
+    "nombre": "Tesla, Inc.",
+    "ratio": 1,
+    "sector": "Automotriz",
+    "descripcion": "Fabrica autos eléctricos, baterías y soluciones de energía renovable a escala global."
+  },
+  {
+    "ticker": "MSFT",
+    "nombre": "Microsoft Corp.",
+    "ratio": 30,
+    "sector": "Tecnología",
+    "descripcion": "Gigante del software, computación en la nube (Azure) e inteligencia artificial (Copilot)."
+  },
+  {
+    "ticker": "AAPL",
+    "nombre": "Apple, Inc.",
+    "ratio": 1,
+    "sector": "Tecnología",
+    "descripcion": "Diseña y comercializa iPhones, Macs, iPads, wearables y servicios digitales premium."
+  },
+  {
+    "ticker": "AMZN",
+    "nombre": "Amazon.com, Inc.",
+    "ratio": 144,
+    "sector": "Consumo Cíclico",
+    "descripcion": "Líder global en comercio electrónico, logística y servicios en la nube (AWS)."
+  },
+  {
+    "ticker": "GOOGL",
+    "nombre": "Alphabet Inc.",
+    "ratio": 58,
+    "sector": "Tecnología",
+    "descripcion": "Matriz de Google, líder en búsqueda web, publicidad digital, YouTube e inteligencia artificial."
+  },
+  {
+    "ticker": "META",
+    "nombre": "Meta Platforms, Inc.",
+    "ratio": 24,
+    "sector": "Tecnología",
+    "descripcion": "Dueña de Facebook, Instagram, WhatsApp y pionera en el metaverso con Reality Labs."
+  },
+  {
+    "ticker": "PLTR",
+    "nombre": "Palantir Technologies",
+    "ratio": 1,
+    "sector": "Tecnología",
+    "descripcion": "Plataforma de software para análisis de datos masivos, inteligencia artificial y defensa."
+  },
+  {
+    "ticker": "VIST",
+    "nombre": "Vista Energy, S.A.B. de C.V.",
+    "ratio": 1,
+    "sector": "Energía",
+    "descripcion": "Petrolera independiente enfocada en la explotación de petróleo y gas en Vaca Muerta."
+  },
+  {
+    "ticker": "MU",
+    "nombre": "Micron Technology, Inc.",
+    "ratio": 1,
+    "sector": "Semiconductores",
+    "descripcion": "Fabricante líder de memorias DRAM, NAND y soluciones de almacenamiento para IA y data centers."
+  },
+  {
+    "ticker": "AMD",
+    "nombre": "Advanced Micro Devices, Inc.",
+    "ratio": 1,
+    "sector": "Semiconductores",
+    "descripcion": "Fabrica microprocesadores, GPUs y chips para gaming, computación y centros de datos."
+  },
+  {
+    "ticker": "KO",
+    "nombre": "The Coca-Cola Company",
+    "ratio": 1,
+    "sector": "Consumo Defensivo",
+    "descripcion": "Mayor compañía de bebidas del mundo con marcas icónicas en más de 200 países."
+  },
+  {
+    "ticker": "BABA",
+    "nombre": "Alibaba Group Holding Ltd.",
+    "ratio": 1,
+    "sector": "Consumo Cíclico",
+    "descripcion": "Gigante chino del comercio electrónico, cloud computing e inteligencia artificial."
+  },
+  {
+    "ticker": "NU",
+    "nombre": "Nu Holdings Ltd.",
+    "ratio": 1,
+    "sector": "Servicios Financieros",
+    "descripcion": "Fintech dueña de Nubank, el banco digital más grande de LATAM con millones de usuarios."
+  },
+  {
+    "ticker": "GLOB",
+    "nombre": "Globant S.A.",
+    "ratio": 1,
+    "sector": "Tecnología",
+    "descripcion": "Empresa argentina líder en transformación digital, software e inteligencia artificial."
+  },
+  {
+    "ticker": "MSTR",
+    "nombre": "MicroStrategy Incorporated",
+    "ratio": 1,
+    "sector": "Tecnología",
+    "descripcion": "Compañía de BI y analytics, conocida por ser el mayor tenedor corporativo de Bitcoin."
+  },
+  {
+    "ticker": "NFLX",
+    "nombre": "Netflix, Inc.",
+    "ratio": 16,
+    "sector": "Entretenimiento",
+    "descripcion": "Plataforma de streaming líder con contenido original y millones de suscriptores globales."
+  },
+  {
+    "ticker": "DIS",
+    "nombre": "The Walt Disney Company",
+    "ratio": 1,
+    "sector": "Entretenimiento",
+    "descripcion": "Gigante del entretenimiento con parques temáticos, estudios, streaming y franquicias icónicas."
+  },
+  {
+    "ticker": "JPM",
+    "nombre": "JPMorgan Chase & Co.",
+    "ratio": 1,
+    "sector": "Servicios Financieros",
+    "descripcion": "Banco más grande de EE.UU. por activos, líder en banca de inversión y servicios financieros."
+  },
+  {
+    "ticker": "PBR",
+    "nombre": "Petróleo Brasileiro S.A. - Petrobras",
+    "ratio": 1,
+    "sector": "Energía",
+    "descripcion": "Petrolera estatal brasileña, líder en exploración y producción de petróleo offshore."
+  },
+  {
+    "ticker": "BRK-B",
+    "nombre": "Berkshire Hathaway Inc.",
+    "ratio": 1,
+    "sector": "Holding",
+    "descripcion": "Holding de Warren Buffett con inversiones en seguros, ferrocarriles, energía y consumo."
+  },
+  {
+    "ticker": "V",
+    "nombre": "Visa Inc.",
+    "ratio": 18,
+    "sector": "Servicios Financieros",
+    "descripcion": "Red global de pagos que conecta a consumidores, comercios e instituciones financieras."
+  },
+  {
+    "ticker": "WMT",
+    "nombre": "Walmart Inc.",
+    "ratio": 1,
+    "sector": "Consumo Defensivo",
+    "descripcion": "Cadena minorista más grande del mundo con operaciones en 24 países y comercio electrónico."
+  },
+  {
+    "ticker": "ORCL",
+    "nombre": "Oracle Corporation",
+    "ratio": 1,
+    "sector": "Tecnología",
+    "descripcion": "Proveedor global de software empresarial, bases de datos, cloud computing e IA."
+  },
+  {
+    "ticker": "IBIT",
+    "nombre": "iShares Bitcoin Trust",
+    "ratio": 10,
+    "sector": "ETF",
+    "descripcion": "ETF spot de Bitcoin de BlackRock, permite invertir en BTC desde el mercado bursátil."
+  },
+  {
+    "ticker": "VALE",
+    "nombre": "Vale S.A.",
+    "ratio": 1,
+    "sector": "Materiales",
+    "descripcion": "Minera brasileña líder mundial en producción de mineral de hierro y níquel."
+  },
+  {
+    "ticker": "SPYD",
+    "nombre": "SPDR Portfolio S&P 500 High Dividend ETF",
+    "ratio": 1,
+    "sector": "ETF",
+    "descripcion": "ETF del S&P 500 enfocado en empresas con alto rendimiento de dividendos."
+  }
+]
