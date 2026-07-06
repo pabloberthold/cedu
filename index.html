@@ -2663,11 +2663,13 @@
       document.getElementById('sidebar-search').addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         renderSidebar();
+        syncAccordionsWithSearch();
       });
       document.getElementById('clear-search-btn').addEventListener('click', () => {
         document.getElementById('sidebar-search').value = '';
         state.searchQuery = '';
         renderSidebar();
+        syncAccordionsWithSearch();
       });
       
       // Checkbox favoritos
@@ -2737,6 +2739,30 @@
         renderWatchlistGrid();
         await loadActiveTickerData(state.selectedTicker);
       });
+    }
+
+    /** Expande o colapsa un acordeón programáticamente */
+    function setAccordionState(contentId, arrowId, expand) {
+      const content = document.getElementById(contentId);
+      const arrow = document.getElementById(arrowId);
+      if (!content || !arrow) return;
+      if (expand) {
+        const inner = content.firstElementChild;
+        const targetHeight = Math.min(500, inner ? inner.scrollHeight + 32 : 500);
+        content.style.maxHeight = targetHeight + 'px';
+        arrow.classList.remove('collapsed');
+      } else {
+        content.style.maxHeight = '0px';
+        arrow.classList.add('collapsed');
+      }
+    }
+
+    /** Cuando hay búsqueda activa, expande todos los acordeones; si está vacía, los colapsa */
+    function syncAccordionsWithSearch() {
+      const hasQuery = state.searchQuery.trim().length > 0;
+      setAccordionState('accordion-cedears-content', 'accordion-cedears-arrow', hasQuery);
+      setAccordionState('accordion-ons-content', 'accordion-ons-arrow', hasQuery);
+      setAccordionState('accordion-top30-content', 'accordion-top30-arrow', hasQuery);
     }
 
     /** Acordeón robusto: usa max-height: scrollHeight para animar */
